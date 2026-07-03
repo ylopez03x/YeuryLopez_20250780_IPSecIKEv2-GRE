@@ -3,6 +3,14 @@
 
 ---
 
+## Video de demostración
+
+[![Ver en YouTube](https://img.shields.io/badge/YouTube-Ver%20Video-red?logo=youtube)](https://youtu.be/v8q2Q2muIRE)
+
+**Enlace directo:** https://youtu.be/v8q2Q2muIRE
+
+---
+
 ## 1. Objetivo
 Configurar una VPN Site-to-Site con túnel GRE cifrado por IPSec IKEv2. GRE encapsula el tráfico y soporta multicast y protocolos de enrutamiento dinámico. IKEv2 reemplaza a IKEv1 como mecanismo de negociación, siendo más seguro y eficiente. IPSec en modo transport cifra el payload GRE.
 
@@ -10,11 +18,7 @@ Configurar una VPN Site-to-Site con túnel GRE cifrado por IPSec IKEv2. GRE enca
 
 ## 2. Topología
 
-```
-[Linux1] --- [SW1] --- [R1] --- [ISP] --- [R2] --- [SW2] --- [Linux2]
-```
-
-> 📸 **SCREENSHOT:** Insertar captura de la topología completa en EVE-NG
+> <img width="940" height="589" alt="image" src="https://github.com/user-attachments/assets/33e4a6d6-8c70-4070-903e-f996efdcc2ee" />
 
 ---
 
@@ -51,7 +55,6 @@ Configurar una VPN Site-to-Site con túnel GRE cifrado por IPSec IKEv2. GRE enca
 
 ### 5.1 Configuración R1
 
-> 📸 **SCREENSHOT:** Insertar captura del `show running-config` de R1 mostrando ikev2, transform-set mode transport y Tunnel0 con `tunnel mode gre ip`
 
 ```
 crypto ipsec transform-set TS esp-aes esp-sha-hmac
@@ -67,12 +70,6 @@ interface Tunnel0
  tunnel protection ipsec profile VPN-PROFILE
 ```
 
-### 5.2 Configuración R2
-
-> 📸 **SCREENSHOT:** Insertar captura del `show running-config` de R2
-
----
-
 ## 6. Verificación y Funcionamiento
 
 ### 6.1 Estado IKEv2 SA
@@ -81,7 +78,8 @@ Ejecutar en R1:
 ```
 show crypto ikev2 sa
 ```
-> 📸 **SCREENSHOT:** Insertar captura mostrando estado **READY**
+> <img width="1050" height="210" alt="image" src="https://github.com/user-attachments/assets/30aa0acb-e21c-4107-a9bb-9de306816c18" />
+
 
 ### 6.2 Estado Tunnel0 GRE con IKEv2
 
@@ -89,23 +87,6 @@ Ejecutar en R1:
 ```
 show interface tunnel0
 ```
-> 📸 **SCREENSHOT:** Insertar captura mostrando `Tunnel protocol/transport GRE/IP` y `Tunnel protection via IPSec` — confirma GRE over IPSec IKEv2
+> <img width="1123" height="308" alt="image" src="https://github.com/user-attachments/assets/320ba4de-0770-4d2d-bd3f-193fc535a641" />
 
-### 6.3 Demostración de conectividad
-
-Ejecutar en Linux1:
-```
-ping -c 4 192.168.80.2
-```
-> 📸 **SCREENSHOT:** Insertar captura del ping exitoso
-
----
-
-## 7. Archivos del repositorio
-
-| Archivo | Descripción |
-|---|---|
-| `YeuryLopez_20250780_Script_P6.txt` | Script de configuración |
-| `YeuryLopez_20250780_Informe_P6.pdf` | Documentación técnica en PDF |
-| `YeuryLopez_20250780_Links_P6.txt` | Enlace al video |
-| `README.md` | Este archivo |
+> <img width="817" height="370" alt="image" src="https://github.com/user-attachments/assets/0e0e5d7d-6375-4f7e-af50-9528fff48cc1" />
